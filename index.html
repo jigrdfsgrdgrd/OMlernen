@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>OM — Operations Management</title>
+
+  <!-- iPhone Home Screen Web App (PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="OM Lernen" />
+  <meta id="meta-theme-color" name="theme-color" content="#F3F4F0" />
+  <meta name="description" content="Entspannte Übungsrunden, interaktive Aufgaben, 8 Erklärvideos, Probeklausur &amp; Spickzettel für Operations Management." />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+
+  <!-- Prevent theme flash when Midnight Slate Evening Mode is saved -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('om_theme_v1');
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var m = document.getElementById('meta-theme-color');
+          if (m) m.setAttribute('content', '#12161C');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Nordic Architectural Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== TAB 1: ÜBEN (HOME) ==================== -->
+    <main id="view-home" class="view view-tab view-active" aria-label="Üben">
+      <header class="page-header">
+        <div class="header-brand">
+          <span class="brand-mark" aria-hidden="true">OM</span>
+          <div>
+            <span class="kicker">Operations Management · WS 26/27</span>
+            <h1 class="page-title">Lernatelier</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-toggle-theme" class="icon-btn" aria-label="Abendmodus umschalten" title="Abend-Lesemodus">
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+          <button id="btn-open-info" class="icon-btn" aria-label="Einstellungen und iPhone-Hinweis" title="Einstellungen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Architectural Framed Hero Card -->
+      <section class="hero-card">
+        <div class="hero-frame">
+          <div class="hero-media">
+            <img id="hero-img" src="./assets/compass-desk.jpg" alt="" />
+            <div class="media-scrim"></div>
+            <span class="media-badge" id="hero-streak-pill">Frisch gemischt</span>
+            <div class="hero-media-caption" id="hero-caption">Von Prognosen bis Produktionsplanung</div>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div class="mastery-strip">
+            <div class="mastery-copy">
+              <div class="mastery-head-row">
+                <p class="mastery-title" id="home-progress-text">0 von 200 Karten sicher</p>
+                <span id="home-progress-pct" class="mastery-pct-pill">0%</span>
+              </div>
+              <div class="mastery-track" aria-hidden="true">
+                <div id="home-progress-bar" class="mastery-fill" style="width: 0%;"></div>
+              </div>
+              <p class="mastery-sub" id="home-daily-text">Heute 0 von 8 Karten · ca. 3 Minuten</p>
+            </div>
+            <div class="ring-wrap" aria-hidden="true">
+              <svg class="ring-svg" viewBox="0 0 64 64">
+                <circle class="ring-bg" cx="32" cy="32" r="25"></circle>
+                <circle id="home-ring-fg" class="ring-fg" cx="32" cy="32" r="25" stroke-dasharray="157.08" stroke-dashoffset="157.08"></circle>
+              </svg>
+              <span id="home-daily-ring-val" class="ring-val">0/8</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="btn-start-mix" class="btn-primary">
+              <span>Kurze Runde starten</span>
+              <span class="btn-meta">8 Karten</span>
+            </button>
+
+            <div class="mode-pair">
+              <button id="btn-start-blitz" class="mode-tile" type="button">
+                <span class="mode-tile-head">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  <span class="mode-tile-title">Blitz-Swipe</span>
+                </span>
+                <span class="mode-tile-sub">10× Richtig / Falsch</span>
+              </button>
+              <button id="btn-start-exam" class="mode-tile" type="button">
+                <span class="mode-tile-head">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                  <span class="mode-tile-title">Probeklausur</span>
+                </span>
+                <span class="mode-tile-sub">15 Fragen · Auswertung</span>
+              </button>
+            </div>
+
+            <button id="btn-start-review" class="btn-secondary hidden">
+              <span id="review-btn-label">Unsichere Karten üben</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Explainer Video Spotlight -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">Kurz erklärt</h2>
+          <button id="btn-see-all-videos" class="text-link" type="button">Alle 8 Videos</button>
+        </div>
+        <button id="home-video-spotlight" class="spotlight-card" type="button">
+          <div class="spotlight-thumb">
+            <img id="spotlight-img" src="./assets/workshop-gears.jpg" alt="" />
+            <div class="play-badge" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </div>
+            <span id="spotlight-dur" class="dur-pill">0:52</span>
+          </div>
+          <div class="spotlight-copy">
+            <span class="spotlight-kicker">Animiertes Kurzvideo</span>
+            <span id="spotlight-title" class="spotlight-title">Engpass, Taktzeit &amp; Zykluszeit</span>
+            <span id="spotlight-sub" class="spotlight-sub">Mit deutscher Erklärung &amp; Untertiteln</span>
+          </div>
+        </button>
+      </section>
+
+      <!-- Compact Topic Strip -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2 class="section-title">Nach Kapitel üben</h2>
+          <button id="btn-see-all-topics" class="text-link" type="button">Alle 8</button>
+        </div>
+        <div id="home-topics-preview" class="topics-grid"></div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: ERKLÄRVIDEOS ==================== -->
+    <section id="view-videos" class="view view-tab" aria-label="Erklärvideos">
+      <header class="page-header">
+        <div>
+          <span class="kicker">Visuell verstehen</span>
+          <h1 class="page-title">Erklärvideos</h1>
+        </div>
+        <span id="videos-watched-badge" class="pill-counter">0 / 8</span>
+      </header>
+
+      <p class="section-intro">8 kompakte 50-Sekunden-Animationen mit deutscher Vertonung und Untertiteln zu den wichtigsten OM-Modellen.</p>
+
+      <div id="videos-list" class="videos-list"></div>
+    </section>
+
+    <!-- ==================== TAB 3: THEMEN ==================== -->
+    <section id="view-topics" class="view view-tab" aria-label="Themenübersicht">
+      <header class="page-header">
+        <div>
+          <span class="kicker">Vorlesung, Tutorien &amp; Formelsammlung</span>
+          <h1 class="page-title">Kapitel</h1>
+        </div>
+        <span id="topics-total-badge" class="pill-counter">200 Karten</span>
+      </header>
+
+      <div id="topics-catalog" class="catalog-list"></div>
+    </section>
+
+    <!-- ==================== TAB 4: SPICKZETTEL ==================== -->
+    <section id="view-spicker" class="view view-tab" aria-label="Persönlicher Spickzettel">
+      <header class="page-header">
+        <div>
+          <span class="kicker">Formelsammlung &amp; Merksätze</span>
+          <h1 class="page-title">Spickzettel</h1>
+        </div>
+        <span id="spicker-focus-badge" class="pill-counter">Personalisiert</span>
+      </header>
+
+      <div class="segmented-bar" role="tablist" aria-label="Sortierung Spickzettel">
+        <button id="seg-spicker-focus" class="seg-btn active" type="button" role="tab" aria-selected="true">Für dich oben</button>
+        <button id="seg-spicker-order" class="seg-btn" type="button" role="tab" aria-selected="false">Nach Kapitel</button>
+      </div>
+
+      <p class="section-intro" id="spicker-intro">Alle wichtigen OM-Formeln und Entscheidungsregeln – Themen mit offenen Fragen rutschen automatisch nach oben.</p>
+
+      <div id="spicker-list" class="spicker-list"></div>
+    </section>
+
+    <!-- ==================== VIDEO PLAYER VIEW ==================== -->
+    <section id="view-player" class="view" aria-label="Video-Player">
+      <header class="quiz-topbar">
+        <button id="btn-player-back" class="icon-btn" aria-label="Zurück">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <span id="player-topic-label" class="topbar-title">Erklärvideo</span>
+        <span id="player-duration" class="quiz-counter">0:52</span>
+      </header>
+
+      <article class="player-card">
+        <div class="video-frame">
+          <video id="video-el" controls playsinline webkit-playsinline preload="metadata"></video>
+        </div>
+        <div class="player-body">
+          <h2 id="player-title" class="player-title"></h2>
+          <p id="player-sub" class="player-sub"></p>
+
+          <div class="takeaway-box">
+            <span class="takeaway-kicker">Merksatz</span>
+            <p id="player-takeaway" class="takeaway-text"></p>
+          </div>
+
+          <button id="btn-practice-from-video" class="btn-primary">
+            <span>Passende Fragen üben</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== QUIZ / BLITZ / EXAM VIEW ==================== -->
+    <section id="view-quiz" class="view" aria-label="Übungsrunde">
+      <header class="quiz-topbar">
+        <button id="btn-quiz-back" class="icon-btn" aria-label="Zurück zur Übersicht">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="quiz-progress-wrap">
+          <div id="quiz-dots" class="quiz-dots" aria-hidden="true"></div>
+        </div>
+        <span id="quiz-counter" class="quiz-counter">1 / 8</span>
+      </header>
+
+      <div id="exam-banner" class="exam-banner hidden">
+        <span>Probeklausur</span>
+        <span id="exam-timer">00:00</span>
+      </div>
+
+      <div id="quiz-stage" class="quiz-stage">
+        <article id="question-card" class="question-card">
+          <div id="swipe-stamp-yes" class="swipe-stamp swipe-yes" aria-hidden="true">RICHTIG</div>
+          <div id="swipe-stamp-no" class="swipe-stamp swipe-no" aria-hidden="true">FALSCH</div>
+
+          <div class="card-media">
+            <img id="card-img" src="./assets/compass-desk.jpg" alt="" />
+            <div class="media-scrim"></div>
+            <span id="card-topic-pill" class="topic-pill">Einführung</span>
+            <span id="card-format-pill" class="format-pill hidden">Formel</span>
+          </div>
+
+          <div class="card-content">
+            <p id="card-scenario" class="card-scenario"></p>
+            <h2 id="card-question" class="card-question"></h2>
+            <div id="card-visual" class="card-visual hidden"></div>
+
+            <div id="options-container" class="options-list" role="group" aria-label="Antwortmöglichkeiten"></div>
+
+            <button id="btn-check-matrix" class="btn-primary btn-check-matrix hidden" type="button">Auswahl prüfen</button>
+
+            <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+              <p id="feedback-headline" class="feedback-headline"></p>
+              <p id="feedback-text" class="feedback-text"></p>
+              <button id="btn-feedback-video" class="feedback-video-link hidden" type="button">Passendes Erklärvideo ansehen →</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <footer class="quiz-footer">
+        <button id="btn-next" class="btn-primary btn-next hidden">Weiter</button>
+      </footer>
+    </section>
+
+    <!-- ==================== SUMMARY / EXAM REPORT VIEW ==================== -->
+    <section id="view-summary" class="view" aria-label="Rundenabschluss">
+      <div class="summary-card">
+        <div class="summary-media">
+          <img id="summary-img" src="./assets/blueprint-blocks.jpg" alt="" />
+          <div class="media-scrim"></div>
+        </div>
+        <div class="summary-body">
+          <span id="summary-kicker" class="kicker">Runde abgeschlossen</span>
+          <h2 id="summary-title" class="summary-title">Richtig stark!</h2>
+          <p id="summary-score-line" class="summary-score-line">7 von 8 Fragen richtig beantwortet</p>
+          <p id="summary-note" class="summary-note"></p>
+
+          <div id="exam-breakdown" class="exam-breakdown hidden"></div>
+          <div id="exam-mistakes" class="exam-mistakes hidden"></div>
+
+          <div class="summary-actions">
+            <button id="btn-another-round" class="btn-primary">Neue Runde starten</button>
+            <button id="btn-summary-spicker" class="btn-secondary hidden">Zum Schwächen-Spickzettel</button>
+            <button id="btn-summary-home" class="btn-secondary">Zur Übersicht</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLOATING PILL 4-TAB DOCK ==================== -->
+    <nav id="tab-bar" class="tab-bar" aria-label="Hauptnavigation">
+      <button class="tab-item active" data-tab="home" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>Üben</span>
+      </button>
+      <button class="tab-item" data-tab="videos" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+        </svg>
+        <span>Videos</span>
+      </button>
+      <button class="tab-item" data-tab="topics" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Kapitel</span>
+      </button>
+      <button class="tab-item" data-tab="spicker" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Spicker</span>
+      </button>
+    </nav>
+
+    <!-- ==================== SETTINGS & iPHONE SHEET ==================== -->
+    <div id="modal-info" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-sheet">
+        <div class="modal-handle" aria-hidden="true"></div>
+        <div class="modal-head">
+          <h2 id="modal-title" class="modal-title">Einstellungen &amp; Stand</h2>
+          <button id="btn-close-info" class="icon-btn" aria-label="Schließen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-section modal-toggles">
+          <label class="toggle-row">
+            <span>
+              <strong>Abend-Lesemodus</strong>
+              <small>Ruhiges Nacht-Schieferblau für entspanntes Lesen</small>
+            </span>
+            <input id="chk-dark-mode" type="checkbox" class="switch-input" />
+          </label>
+          <label class="toggle-row">
+            <span>
+              <strong>Animierte Hintergründe</strong>
+              <small>Sanftes Tageslicht, Lichtreflexe &amp; Bewegung in den Bildern</small>
+            </span>
+            <input id="chk-anim-bg" type="checkbox" class="switch-input" checked />
+          </label>
+          <label class="toggle-row">
+            <span>
+              <strong>Dezente Klick-Töne</strong>
+              <small>Ruhiges akustisches Feedback beim Tippen</small>
+            </span>
+            <input id="chk-sound" type="checkbox" class="switch-input" checked />
+          </label>
+        </div>
+
+        <div class="modal-section modal-stats">
+          <div class="stat-item">
+            <span class="stat-num" id="stat-mastered">0</span>
+            <span class="stat-lbl">Sicher gelöst</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-videos">0/8</span>
+            <span class="stat-lbl">Videos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" id="stat-streak">0</span>
+            <span class="stat-lbl">Tage-Serie</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Auf dem iPhone als App speichern</h3>
+          <ol class="howto-list">
+            <li>Seite in <strong>Safari</strong> öffnen und unten auf <strong>Teilen</strong> tippen.</li>
+            <li><strong>„Zum Home-Bildschirm“</strong> wählen → startet im Vollbild ohne Safari-Leiste.</li>
+          </ol>
+        </div>
+
+        <div class="modal-section modal-danger">
+          <button id="btn-reset-progress" class="btn-ghost-danger">Fortschritt zurücksetzen</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="./questions.js"></script>
+  <script src="./living-bg.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

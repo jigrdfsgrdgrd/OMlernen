@@ -1,0 +1,25 @@
+{
+  "name": "OM — Operations Management",
+  "short_name": "OM Lernen",
+  "description": "Entspannte, motivierende Lernrunden, 8 Erklärvideos & Spickzettel für Operations Management.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F4F0",
+  "theme_color": "#F3F4F0",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
