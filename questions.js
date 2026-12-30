@@ -74,6 +74,61 @@ window.OM_TOPICS = [
 
 window.OM_VIDEOS = [
   {
+    id: 'vid-short-1',
+    topic: 'process',
+    badge: 'Prinzip-Short',
+    title: 'Der versteckte Engpass',
+    subtitle: 'Warum eine einzige langsame Station den ganzen Betrieb ausbremst – anschaulich ohne trockene Formeln.',
+    duration: '1:11',
+    poster: './assets/workshop-gears.jpg',
+    src: './assets/videos/09_short_versteckter_engpass.mp4',
+    takeaway: 'Ein Prozess ist immer nur so schnell wie sein langsamster Schritt (Engpass). Optimierungen an schnellen Stationen verpuffen – erst am Engpass steigt der Output!'
+  },
+  {
+    id: 'vid-short-2',
+    topic: 'queue',
+    badge: 'Prinzip-Short',
+    title: 'Die Warteschlangen-Explosion',
+    subtitle: 'Warum 95 % Auslastung nicht „effizient“ ist, sondern Wartezeiten plötzlich explodieren lässt.',
+    duration: '1:05',
+    poster: './assets/marble-queue.jpg',
+    src: './assets/videos/10_short_warteschlangen_explosion.mp4',
+    takeaway: 'Wartezeiten wachsen nicht linear mit der Auslastung! Ab etwa 80–90 % Auslastung schießen Schlangen und Wartezeiten extrem nach oben – Kapazitätspuffer sind kein Luxus.'
+  },
+  {
+    id: 'vid-short-3',
+    topic: 'forecast_ts',
+    badge: 'Prinzip-Short',
+    title: 'Die perfekte Prognose wählen',
+    subtitle: 'Konstant, Trend oder Saison? So erkennst du auf einen Blick, welches Prognoseverfahren passt.',
+    duration: '1:11',
+    poster: './assets/pendulum-clock.jpg',
+    src: './assets/videos/11_short_perfekte_prognose.mp4',
+    takeaway: 'Erst das Datenmuster anschauen, dann das Verfahren wählen: Konstant → SES, klarer Trend → DES, wiederkehrende Saison → Holt-Winters, externe Treiber → Regression.'
+  },
+  {
+    id: 'vid-short-4',
+    topic: 'quality',
+    badge: 'Prinzip-Short',
+    title: 'Qualität: Stabil vs. Fähig',
+    subtitle: 'Der wichtigste Denkfehler im Qualitätsmanagement – warum ein ruhiger Prozess trotzdem Ausschuss liefern kann.',
+    duration: '1:08',
+    poster: './assets/glass-bottles.jpg',
+    src: './assets/videos/12_short_stabil_vs_faehig.mp4',
+    takeaway: 'Statistisch stabil (Regelkarte) heißt nur „gleichmäßig ohne Ausreißer“. Erst die Prozessfähigkeit (Cp & Cpk) zeigt, ob die Produkte auch wirklich im Toleranzziel liegen.'
+  },
+  {
+    id: 'vid-short-5',
+    topic: 'inventory',
+    badge: 'Prinzip-Short',
+    title: 'Lager-Paradoxon & Newsvendor',
+    subtitle: 'Warum manchmal mehr bestellen billiger ist – und wie Bäcker und Zeitungskioske ihre optimale Menge finden.',
+    duration: '1:09',
+    poster: './assets/warehouse-crates.jpg',
+    src: './assets/videos/13_short_lager_paradoxon.mp4',
+    takeaway: 'Bestände kosten Geld, aber Fehlbestände kosten oft noch viel mehr Marge! Wenn ein entgangener Verkauf teurer ist als übrig gebliebene Ware, lohnt sich ein Puffer über dem Durchschnitt.'
+  },
+  {
     id: 'vid-intro',
     topic: 'intro',
     title: 'Die 4 V, Leistungsziele & Little’s Law',
@@ -3396,5 +3451,794 @@ window.OM_QUESTIONS = [
     tolerance: 0,
     unit: ' €',
     explanation: 'Fremdvergabe: 34 × 400 € = 13.600 €. Vorziehen: 81 × 100 € = 8.100 €. Ersparnis: 13.600 − 8.100 = 5.500 €!'
+  },
+
+  /* ========================================================================
+     SANFTER EINSTIEG: 48 LEICHTE VERSTÄNDNIS- & ALLTAGSFRAGEN (OHNE SCHWERE FORMELN)
+     6 pro Kapitel → insgesamt 248 Fragen! Perfekt zum Reinkommen!
+     ======================================================================== */
+
+  // --- Kap 1 Einstieg (intro-e1..e6) ---
+  {
+    id: 'intro-e1',
+    topic: 'intro',
+    easy: true,
+    image: './assets/compass-desk.jpg',
+    scenario: 'Stell dir eine kleine Bäckerei vor: Mehl, Wasser, Ofen und Bäcker werden eingesetzt, damit morgens frische Brötchen über die Theke gehen.',
+    question: 'Was genau nennt man im Operations Management „Transformation“?',
+    options: [
+      'Den eigentlichen Prozess, der aus Inputs (Zutaten, Arbeit, Ofen) den Output (frische Brötchen) macht',
+      'Nur das Zählen der Kasse am Abend',
+      'Die Gestaltung des Logos auf der Brötchentüte',
+      'Das Warten der Kunden vor der Tür'
+    ],
+    correct: 0,
+    explanation: 'Jedes Operations-System folgt dem einfachen Prinzip Input → Transformation → Output: Ressourcen werden durch Prozesse in Produkte oder Services verwandelt.'
+  },
+  {
+    id: 'intro-e2',
+    topic: 'intro',
+    easy: true,
+    image: './assets/compass-desk.jpg',
+    scenario: 'Eine Fahrradwerkstatt möchte ab morgen extrem günstig sein UND gleichzeitig jede noch so ausgefallene Sonderanfertigung am selben Tag liefern.',
+    question: 'Warum spricht man hier im OM von einem „Trade-off“?',
+    options: [
+      'Weil sich zwei Ziele gegenseitig im Weg stehen: Maximale Sonderwünsche und Tempo machen die Herstellung meist teurer',
+      'Weil Kunden sich zwischen zwei Fahrradfarben entscheiden müssen',
+      'Weil Mitarbeiter ihre Schichten tauschen',
+      'Weil die Werkstatt alte Räder gegen neue eintauscht'
+    ],
+    correct: 0,
+    explanation: 'Trade-off heißt Zielkonflikt: Man kann nicht alle Leistungsziele gleichzeitig auf 100 % drehen, sondern muss bewusst Schwerpunkte setzen.'
+  },
+  {
+    id: 'intro-e3',
+    topic: 'intro',
+    easy: true,
+    image: './assets/compass-desk.jpg',
+    scenario: 'Letzte Woche hat ein Team in 40 Arbeitsstunden 20 Fahrräder montiert. Diese Woche schafft dasselbe Team in denselben 40 Stunden schon 24 Fahrräder.',
+    question: 'Was ist ganz ohne Taschenrechner offensichtlich mit der Produktivität passiert?',
+    options: [
+      'Die Produktivität ist gestiegen, weil mit dem gleichen Aufwand mehr Ergebnis entstanden ist',
+      'Die Produktivität ist gesunken, weil mehr Räder gebaut wurden',
+      'Die Produktivität ist gleich geblieben, weil die Stunden gleich waren',
+      'Produktivität hat nichts mit Arbeit und Ergebnis zu tun'
+    ],
+    correct: 0,
+    explanation: 'Produktivität fragt ganz simpel: „Wie viel Output bekomme ich pro eingesetztem Input?“ Mehr Ergebnis bei gleichem Aufwand = höhere Produktivität!'
+  },
+  {
+    id: 'intro-e4',
+    topic: 'intro',
+    easy: true,
+    image: './assets/compass-desk.jpg',
+    scenario: 'Vergleiche einen Friseurbesuch mit dem Kauf einer Trinkflasche im Supermarkt.',
+    question: 'Warum kann ein Friseursalon keine „fertigen Haarschnitte auf Vorrat ins Lager legen“?',
+    options: [
+      'Weil eine Dienstleistung nicht greifbar ist und erst entsteht, wenn der Kunde direkt auf dem Stuhl sitzt',
+      'Weil Lagerregale für Friseure gesetzlich verboten sind',
+      'Weil Haarschnitte immer billiger sind als Trinkflaschen',
+      'Weil Friseure nur im Großhandel arbeiten'
+    ],
+    correct: 0,
+    explanation: 'Genau das ist der Kernunterschied: Sachgüter sind lagerfähig, Dienstleistungen entstehen dagegen gleichzeitig mit dem Konsum am Kunden.'
+  },
+  {
+    id: 'intro-e5',
+    topic: 'intro',
+    easy: true,
+    image: './assets/compass-desk.jpg',
+    scenario: 'In einer offenen Showküche schauen die Gäste dem Koch direkt über die Schulter. In einer Konservenfabrik sehen Kunden die Produktion dagegen nie.',
+    question: 'Welche der „4 V“ beschreibt genau diesen Unterschied?',
+    options: [
+      'Visibility (Sichtbarkeit des Prozesses für den Kunden)',
+      'Volume (Produktionsmenge)',
+      'Variety (Produktvielfalt)',
+      'Variation (Nachfrageschwankung)'
+    ],
+    correct: 0,
+    explanation: 'Hohe Visibility bedeutet: Der Kunde erlebt den Prozess live mit – Freundlichkeit, Sauberkeit und kurze Wartezeiten zählen sofort.'
+  },
+  {
+    id: 'intro-e6',
+    topic: 'intro',
+    easy: true,
+    image: './assets/compass-desk.jpg',
+    scenario: 'Ein Schiff bleibt im Suezkanal stecken und blockiert eine Woche lang Lieferungen aus Asien. Firmen mit Alternativlieferanten produzieren trotzdem weiter.',
+    question: 'Wie nennt man diese Widerstandsfähigkeit einer Lieferkette gegen unerwartete Störungen?',
+    options: [
+      'Resilienz',
+      'Standardisierung',
+      'Massenfertigung',
+      'Lineare Regression'
+    ],
+    correct: 0,
+    explanation: 'Resilienz bedeutet, dass ein Unternehmen Störungen abfedern und schnell handlungsfähig bleiben kann – heute ein zentrales Ziel im OM.'
+  },
+
+  // --- Kap 2 Einstieg (kausal-e1..e6) ---
+  {
+    id: 'kausal-e1',
+    topic: 'forecast_kausal',
+    easy: true,
+    image: './assets/drafting-curve.jpg',
+    scenario: 'Bevor MünsterRad im Frühling Mitarbeiter einteilt und Fahrradteile bestellt, schätzt das Team, wie viele Räder die Kunden vermutlich kaufen werden.',
+    question: 'Wie nennt man diese Abschätzung der zukünftigen Kundennachfrage?',
+    options: [
+      'Nachfrageprognose',
+      'Qualitätskontrolle',
+      'Warteschlangenanalyse',
+      'Maschinenbelegung'
+    ],
+    correct: 0,
+    explanation: 'Die Nachfrageprognose ist der Startpunkt fast jeder Planung im Unternehmen – ohne grobe Vorstellung vom Bedarf weiß niemand, wie viel bestellt oder gebaut werden soll.'
+  },
+  {
+    id: 'kausal-e2',
+    topic: 'forecast_kausal',
+    easy: true,
+    image: './assets/drafting-curve.jpg',
+    scenario: 'Eine Eisdiele bemerkt: Immer wenn die Außentemperatur steigt, verkauft sie spürbar mehr Eis.',
+    question: 'Warum passt hier eine „Kausalprognose“ statt bloßem Raten?',
+    options: [
+      'Weil es einen klaren Ursache-Wirkungs-Zusammenhang zwischen einer bekannten Größe (Temperatur) und dem Eisverkauf gibt',
+      'Weil Eis das ganze Jahr exakt gleich oft gekauft wird',
+      'Weil man dafür überhaupt keine Daten braucht',
+      'Weil die Temperatur vom Eisverkauf verursacht wird'
+    ],
+    correct: 0,
+    explanation: 'Kausalprognosen nutzen bekannte Einflussfaktoren (Ursachen wie Wetter, Serverzahl, Werbebudget), um die Nachfrage (Wirkung) vorherzusagen.'
+  },
+  {
+    id: 'kausal-e3',
+    topic: 'forecast_kausal',
+    easy: true,
+    image: './assets/drafting-curve.jpg',
+    scenario: 'Du möchtest abschätzen, wie gut sich eine komplett neue, noch nie dagewesene Datenbrille in fünf Jahren verkaufen wird. Alte Verkaufszahlen gibt es nicht.',
+    question: 'Welcher Prognose-Weg hilft dir in so einer Situation weiter?',
+    options: [
+      'Qualitative Verfahren (z. B. Expertenrunden oder Delphi-Methode), weil noch keine Vergangenheitsdaten existieren',
+      'Ein gleitender Durchschnitt über die letzten 10 Jahre',
+      'Einfach null schätzen, weil es keine Tabellen gibt',
+      'Eine Regelkarte für Flaschenfüllstände'
+    ],
+    correct: 0,
+    explanation: 'Wenn Vergangenheitsdaten fehlen (neue Technologien/Produkte), bündelt man menschliches Fachwissen über qualitative Verfahren.'
+  },
+  {
+    id: 'kausal-e4',
+    topic: 'forecast_kausal',
+    easy: true,
+    image: './assets/drafting-curve.jpg',
+    scenario: 'Du malst Verkaufspunkte auf ein Blatt Papier (x = Werbebudget, y = Verkäufe) und möchtest eine gerade Linie möglichst passend hindurchlegen.',
+    question: 'Was ist bildlich gesprochen das Ziel der linearen Regression?',
+    options: [
+      'Die Gerade so zu legen, dass die Abstände der Punkte zur Linie insgesamt möglichst klein sind',
+      'Eine Zickzacklinie zu malen, die jeden Punkt einzeln verbindet',
+      'Die Linie möglichst weit weg von allen Punkten zu platzieren',
+      'Nur den allerersten und allerletzten Punkt zu betrachten'
+    ],
+    correct: 0,
+    explanation: 'Genau das machen die Formeln für a und b: Sie finden die eine gerade Linie, die im Mittel am nächsten an allen Datenpunkten liegt (kleinster MSE).'
+  },
+  {
+    id: 'kausal-e5',
+    topic: 'forecast_kausal',
+    easy: true,
+    image: './assets/drafting-curve.jpg',
+    scenario: 'Deine Datenpunkte bilden auf dem Papier keine Gerade, sondern eine deutlich gebogene Kurve (z. B. stark ansteigendes Wachstum).',
+    question: 'Was ist die Grundidee hinter dem Fachwort „Linearisierung“?',
+    options: [
+      'Man rechnet die Zahlen mit einem Trick (z. B. Logarithmus) so um, dass aus der krummen Kurve wieder eine gerade Linie wird',
+      'Man löscht alle gebogenen Punkte einfach aus der Tabelle',
+      'Man zeichnet die Kurve mit einem breiteren Stift nach',
+      'Man fragt stattdessen den Vertrieb nach seiner Bauchmeinung'
+    ],
+    correct: 0,
+    explanation: 'Weil wir Geraden super leicht berechnen können, biegt die Linearisierung krumme Kurven kurzzeitig gerade, schätzt a und b und rechnet am Ende wieder zurück.'
+  },
+  {
+    id: 'kausal-e6',
+    topic: 'forecast_kausal',
+    easy: true,
+    image: './assets/drafting-curve.jpg',
+    scenario: 'In einer Expertenrunde sitzt ein sehr lauter, dominanter Chef – alle anderen trauen sich kaum, ihm zu widersprechen.',
+    question: 'Welche qualitative Methode löst genau dieses Problem durch anonyme Fragebögen in mehreren Runden?',
+    options: [
+      'Die Delphi-Methode',
+      'Die offene Vertriebsschätzung',
+      'Der gleitende Durchschnitt',
+      'Die lineare Regression'
+    ],
+    correct: 0,
+    explanation: 'Bei der Delphi-Methode antworten Experten anonym und bekommen in mehreren Runden die Gruppenmeinung zurückgespiegelt – so dominiert niemand die Runde.'
+  },
+
+  // --- Kap 3 Einstieg (ts-e1..e6) ---
+  {
+    id: 'ts-e1',
+    topic: 'forecast_ts',
+    easy: true,
+    image: './assets/pendulum-clock.jpg',
+    scenario: 'Ein Supermarkt schreibt zwölf Monate lang jeden Monat auf, wie viele Flaschen Shampoo verkauft wurden: 120, 118, 125, 119, …',
+    question: 'Wie nennt man so eine zeitlich geordnete Liste von Vergangenheitswerten?',
+    options: [
+      'Eine Zeitreihe',
+      'Eine Stückliste',
+      'Eine Regelkarte',
+      'Eine Matrixorganisation'
+    ],
+    correct: 0,
+    explanation: 'Zeitreihenprognosen schauen einfach in die eigene Vergangenheit (Monat für Monat) und schreiben das erkannte Muster in die Zukunft fort.'
+  },
+  {
+    id: 'ts-e2',
+    topic: 'forecast_ts',
+    easy: true,
+    image: './assets/pendulum-clock.jpg',
+    scenario: 'Jedes Jahr im Dezember verkauft ein Spielzeugladen dreimal so viele Geschenke wie im Februar – und das Jahr für Jahr aufs Neue.',
+    question: 'Welches Muster siehst du in dieser Nachfrage?',
+    options: [
+      'Saisonalität (ein regelmäßig wiederkehrendes Auf und Ab)',
+      'Konstantes Niveau ohne Schwankung',
+      'Einen reinen Abwärtstrend',
+      'Einen strukturellen Prognosefehler'
+    ],
+    correct: 0,
+    explanation: 'Saisonalität bedeutet: Ein Muster wiederholt sich in festen Abständen (z. B. Sommer/Winter, Weihnachten, Wochenende). Dafür braucht man Holt-Winters!'
+  },
+  {
+    id: 'ts-e3',
+    topic: 'forecast_ts',
+    easy: true,
+    image: './assets/pendulum-clock.jpg',
+    scenario: 'Du möchtest den Absatz für nächsten Monat ganz simpel schätzen, indem du einfach den Durchschnitt der letzten drei Monate bildest.',
+    question: 'Wie heißt dieses einfachste Zeitreihenverfahren?',
+    options: [
+      'Gleitender Durchschnitt (Moving Average)',
+      'Dreifache Exponentielle Glättung',
+      'Lineare Regression',
+      'Newsvendor-Modell'
+    ],
+    correct: 0,
+    explanation: 'Der gleitende Durchschnitt mittelt einfach die letzten T Werte gleich stark – und rutscht jeden Monat ein Stück weiter.'
+  },
+  {
+    id: 'ts-e4',
+    topic: 'forecast_ts',
+    easy: true,
+    image: './assets/pendulum-clock.jpg',
+    scenario: 'Warum nutzen viele Firmen statt dem normalen Durchschnitt lieber die „Exponentielle Glättung“?',
+    question: 'Was ist die einfache Grundidee dahinter?',
+    options: [
+      'Aktuelle Verkäufe von gestern sind meist aussagekräftiger als uralte Zahlen von vor einem Jahr – deshalb bekommen neuere Werte mehr Gewicht',
+      'Ältere Zahlen bekommen immer mehr Gewicht als neue Zahlen',
+      'Man schätzt grundsätzlich immer das Doppelte vom Vorjahr',
+      'Man braucht dafür überhaupt keine historischen Daten'
+    ],
+    correct: 0,
+    explanation: 'Bei der exponentiellen Glättung zählt das Neueste am meisten, und je weiter ein Monat zurückliegt, desto kleiner wird sein Einfluss (gesteuert über α).'
+  },
+  {
+    id: 'ts-e5',
+    topic: 'forecast_ts',
+    easy: true,
+    image: './assets/pendulum-clock.jpg',
+    scenario: 'Du hast für diese Woche 100 verkaufte Pizzen vorhergesagt – tatsächlich wurden aber 115 Pizzen verkauft.',
+    question: 'Wie nennt man diese Abweichung zwischen deiner Prognose und der echten Nachfrage?',
+    options: [
+      'Prognosefehler (ε)',
+      'Bestellpunkt',
+      'Auslastung',
+      'Taktzeit'
+    ],
+    correct: 0,
+    explanation: 'Der Prognosefehler misst, wie weit Schätzung und Realität auseinanderlagen. Aus vielen Fehlern baut man Maße wie MAD, MSE oder MAPE.'
+  },
+  {
+    id: 'ts-e6',
+    topic: 'forecast_ts',
+    easy: true,
+    image: './assets/pendulum-clock.jpg',
+    scenario: 'Stell dir das „Tracking Signal“ wie eine kleine Warnlampe im Cockpit deiner Prognose-Software vor.',
+    question: 'Wovor warnt diese Lampe, wenn sie plötzlich rot aufleuchtet?',
+    options: [
+      'Dass deine Prognose nicht nur zufällig wackelt, sondern dauerhaft systematisch in eine Richtung daneben liegt (z. B. Nachfrage-Sprung)',
+      'Dass alle Kunden pünktlich bezahlt haben',
+      'Dass die Prognose ab sofort perfekt genau ist',
+      'Dass im Lager zu viel Platz frei ist'
+    ],
+    correct: 0,
+    explanation: 'Mal etwas zu hoch, mal etwas zu tief ist normal. Liegt man aber ständig daneben (wie bei Toilettenpapier 2020), schlägt das Tracking Signal Alarm!'
+  },
+
+  // --- Kap 4 Einstieg (proc-e1..e6) ---
+  {
+    id: 'proc-e1',
+    topic: 'process',
+    easy: true,
+    image: './assets/workshop-gears.jpg',
+    scenario: 'In einer Pizzeria dauert Teig belegen 2 Minuten, der Ofen braucht 8 Minuten und das Einpacken 1 Minute.',
+    question: 'Welcher Schritt ist hier ganz intuitiv der „Engpass“ (Bottleneck) der Pizzeria?',
+    options: [
+      'Der Ofen (8 Minuten), weil er am längsten dauert und das Gesamttempo begrenzt',
+      'Das Einpacken (1 Minute), weil es am schnellsten geht',
+      'Der Teig (2 Minuten), weil er ganz am Anfang steht',
+      'Es gibt keinen Engpass, solange ein Ofen vorhanden ist'
+    ],
+    correct: 0,
+    explanation: 'Genau wie der enge Hals einer Flasche bestimmt immer der langsamste Schritt (die längste Belegungszeit), wie viele Pizzen pro Stunde insgesamt rausgehen.'
+  },
+  {
+    id: 'proc-e2',
+    topic: 'process',
+    easy: true,
+    image: './assets/workshop-gears.jpg',
+    scenario: 'In der Druckerei muss die Druckmaschine vor einem neuen Broschüren-Auftrag 10 Minuten lang umgebaut und eingestellt werden, bevor die erste Seite gedruckt wird.',
+    question: 'Wie nennt man diese Vorbereitungszeit vor der eigentlichen Bearbeitung?',
+    options: [
+      'Rüstzeit',
+      'Transportzeit',
+      'Taktzeit',
+      'Wartezeit beim Kunden'
+    ],
+    correct: 0,
+    explanation: 'Belegungszeit = Rüstzeit + Bearbeitungszeit. Weniger Rüstzeit am Engpass (z. B. durch schnelles Umrüsten) schenkt sofort wertvolle Kapazität!'
+  },
+  {
+    id: 'proc-e3',
+    topic: 'process',
+    easy: true,
+    image: './assets/workshop-gears.jpg',
+    scenario: 'Du bestellst eine Pizza: Sie braucht 15 Minuten in der Küche und anschließend fährt der Lieferbote 20 Minuten zu deiner Wohnung.',
+    question: 'Was ist hier die Durchlaufzeit und was ist die Lieferzeit?',
+    options: [
+      'Durchlaufzeit = 15 Min (reine Herstellung) · Lieferzeit = 35 Min (inkl. Lieferung bis zu dir)',
+      'Durchlaufzeit = 35 Min · Lieferzeit = 15 Min',
+      'Beide betragen genau 20 Minuten',
+      'Durchlaufzeit zählt nur die Fahrtzeit des Boten'
+    ],
+    correct: 0,
+    explanation: 'Merke dir ganz einfach: Durchlaufzeit = Zeit durch die Produktion; Lieferzeit = alles zusammen bis zur Übergabe beim Kunden.'
+  },
+  {
+    id: 'proc-e4',
+    topic: 'process',
+    easy: true,
+    image: './assets/workshop-gears.jpg',
+    scenario: 'In deiner Pizzeria schafft der Teig-Mitarbeiter jetzt plötzlich 100 Pizzen pro Stunde statt 30 – aber der kleine Ofen schafft weiterhin nur 7 Pizzen pro Stunde.',
+    question: 'Wie viele Pizzen kann die Pizzeria jetzt insgesamt pro Stunde verkaufen?',
+    options: [
+      'Weiterhin nur 7 Pizzen pro Stunde – Verbesserungen abseits des Engpasses erhöhen den Gesamtausstoß nicht',
+      'Sofort 100 Pizzen pro Stunde',
+      'Etwa 53 Pizzen pro Stunde (der Durchschnitt)',
+      'Gar keine mehr'
+    ],
+    correct: 0,
+    explanation: 'Das ist die zentrale Idee der Theory of Constraints: Solange der Ofen der Engpass bleibt, stauen sich davor nur ungebackene Pizzen!'
+  },
+  {
+    id: 'proc-e5',
+    topic: 'process',
+    easy: true,
+    image: './assets/workshop-gears.jpg',
+    scenario: 'Der Modehersteller Benetton hat früher erst die Wolle gefärbt und dann Pullover gestrickt. Später strickte er weiße Pullover und färbte sie erst ganz am Schluss nach aktuellem Trend.',
+    question: 'Warum war dieses Vertauschen der Reihenfolge („Postponement“) so genial?',
+    options: [
+      'Man bleibt flexibel für die tatsächlich gefragten Trendfarben und bleibt nicht auf unverkäuflichen Farben sitzen',
+      'Weil weiße Pullover überhaupt nicht genäht werden müssen',
+      'Weil Färben nach dem Nähen völlig kostenlos ist',
+      'Weil Kunden keine farbigen Pullover mehr mögen'
+    ],
+    correct: 0,
+    explanation: 'Postponement heißt: Die Festlegung auf konkrete Produktvarianten so weit wie möglich nach hinten verschieben – weniger Restbestände, mehr Flexibilität!'
+  },
+  {
+    id: 'proc-e6',
+    topic: 'process',
+    easy: true,
+    image: './assets/workshop-gears.jpg',
+    scenario: 'In einem Restaurant kommen im Schnitt alle 5 Minuten neue Gäste an, die eine Bestellung aufgeben.',
+    question: 'Wie nennt man diesen Zeitabstand, in dem die Kunden Nachfrage auslösen?',
+    options: [
+      'Taktzeit (Kundentakt)',
+      'Rüstzeit',
+      'Durchlaufzeit',
+      'Sicherheitsbestand'
+    ],
+    correct: 0,
+    explanation: 'Die Taktzeit gibt der Kunde vor („alle 5 Minuten ein Wunsch“). Der Betrieb muss eine Zykluszeit ≤ 5 Min schaffen, damit kein Stau entsteht.'
+  },
+
+  // --- Kap 5 Einstieg (queue-e1..e6) ---
+  {
+    id: 'queue-e1',
+    topic: 'queue',
+    easy: true,
+    image: './assets/marble-queue.jpg',
+    scenario: 'Eine Supermarktkasse kann locker 30 Kunden pro Stunde abkassieren, und im Schnitt kommen nur 22 Kunden pro Stunde.',
+    question: 'Warum bildet sich dort im Alltag trotzdem regelmäßig eine Warteschlange?',
+    options: [
+      'Wegen des Zufalls: Kunden kommen nicht im exakten Sekundentakt an, und manche Einkäufe dauern länger als andere',
+      'Weil die Kasse langsamer ist als die Kundenankünfte',
+      'Weil im Supermarkt genau 30 Kassen stehen',
+      'Das ist unmöglich – es entsteht niemals eine Schlange'
+    ],
+    correct: 0,
+    explanation: 'Genau deshalb gibt es die Warteschlangentheorie! Selbst bei freier Kapazität sorgen zufällige Schwankungen (Variabilität) für Schlangen.'
+  },
+  {
+    id: 'queue-e2',
+    topic: 'queue',
+    easy: true,
+    image: './assets/marble-queue.jpg',
+    scenario: 'Am Postschalter hörst du im OM das griechische Zeichen ρ (Rho = Auslastung), z. B. ρ = 75 %.',
+    question: 'Was bedeutet „Auslastung ρ = 75 %“ in ganz normalen Worten?',
+    options: [
+      'Der Mitarbeiter am Schalter bedient in 75 % der Zeit Kunden und hat 25 % der Zeit keinen Kunden vor sich',
+      '75 % der Kunden verlassen die Post verärgert',
+      'Jeder Kunde wartet genau 75 Minuten',
+      'Es stehen immer exakt 75 Personen im Raum'
+    ],
+    correct: 0,
+    explanation: 'Auslastung ρ = Ankunftsrate / Bedienrate zeigt schlicht, zu welchem Anteil der Server beschäftigt ist. 1 − ρ ist die freie Leerlaufzeit!'
+  },
+  {
+    id: 'queue-e3',
+    topic: 'queue',
+    easy: true,
+    image: './assets/marble-queue.jpg',
+    scenario: 'Ein Manager will „maximal effizient“ sein und plant die Hotline so knapp, dass die Auslastung bei 98 % liegt.',
+    question: 'Was passiert in Wirklichkeit mit den Wartezeiten der Anrufer bei 98 % Auslastung?',
+    options: [
+      'Die Wartezeiten explodieren extrem nach oben, weil kaum noch Puffer da ist, um kleine Schwankungen abzubauen',
+      'Alle Anrufer kommen sofort ohne Wartezeit dran',
+      'Die Wartezeit bleibt genauso kurz wie bei 50 % Auslastung',
+      'Die Anrufe werden automatisch doppelt so schnell bearbeitet'
+    ],
+    correct: 0,
+    explanation: 'Das ist die berühmte Warteschlangen-Explosion: Ab ~80–90 % Auslastung schießt die Wartezeit steil nach oben – ein kleiner Puffer wirkt Wunder!'
+  },
+  {
+    id: 'queue-e4',
+    topic: 'queue',
+    easy: true,
+    image: './assets/marble-queue.jpg',
+    scenario: 'In der Warteschlangentheorie steht oft die Abkürzung „FCFS“.',
+    question: 'Welche alltägliche Regel verbirgt sich hinter FCFS (First-Come-First-Served)?',
+    options: [
+      'Wer zuerst ankommt, wird auch zuerst bedient – wie an einer normalen Kasse',
+      'Der Kunde mit dem größten Einkauf darf immer vor',
+      'Wer zuletzt kommt, wird zuerst bedient',
+      'Die Kunden werden per Zufall ausgelost'
+    ],
+    correct: 0,
+    explanation: 'FCFS ist die faire Standard-Reihenfolge „der Reihe nach“ im klassischen M/M/1-Modell.'
+  },
+  {
+    id: 'queue-e5',
+    topic: 'queue',
+    easy: true,
+    image: './assets/marble-queue.jpg',
+    scenario: 'Du stehst 6 Minuten in der Bäckereischlange und brauchst dann 2 Minuten an der Theke zum Bezahlen.',
+    question: 'Wie unterscheiden sich im OM deine reine Wartezeit (WQ) und deine gesamte Systemzeit (WS)?',
+    options: [
+      'Wartezeit WQ = 6 Min (nur Schlange) · Systemzeit WS = 8 Min (Warten + Bedienen zusammen)',
+      'WQ = 8 Min · WS = 6 Min',
+      'Beide betragen nur 2 Minuten',
+      'WQ zählt nur die Zeit außerhalb der Bäckerei'
+    ],
+    correct: 0,
+    explanation: 'Merke dir die beiden Buchstaben: Q = Queue (nur Warteschlange), S = System (alles zusammen, also Schlange + Bedienung am Schalter)!'
+  },
+  {
+    id: 'queue-e6',
+    topic: 'queue',
+    easy: true,
+    image: './assets/marble-queue.jpg',
+    scenario: 'Am Flughafen warten alle Passagiere in EINER gemeinsamen Schlange und gehen immer zum nächsten freien Check-in-Schalter statt vor jedem Schalter eine eigene Schlange zu bilden.',
+    question: 'Warum fühlt sich das nicht nur fairer an, sondern verkürzt auch rechnerisch die Wartezeit?',
+    options: [
+      'Weil kein Schalter ungenutzt leer steht, während nebenan noch eine lange Schlange wartet',
+      'Weil die Schalter dadurch doppelt so schnell tippen',
+      'Weil weniger Passagiere fliegen',
+      'Weil Gepäck nicht mehr gewogen wird'
+    ],
+    correct: 0,
+    explanation: 'Eine gemeinsame Schlange vor mehreren Servern (M/M/c) bündelt die Kapazität und vermeidet das klassische „Ich stehe mal wieder in der langsamsten Schlange!“-Problem.'
+  },
+
+  // --- Kap 6 Einstieg (qual-e1..e6) ---
+  {
+    id: 'qual-e1',
+    topic: 'quality',
+    easy: true,
+    image: './assets/glass-bottles.jpg',
+    scenario: 'Jemand behauptet: „Hohe Qualität bedeutet im OM einfach nur, dass ein Produkt möglichst teuer und luxuriös ist.“',
+    question: 'Stimmt das laut DIN-Definition von Qualität?',
+    options: [
+      'Nein – Qualität heißt, dass ein Produkt die festgelegten Kunden- und Spezifikationsanforderungen zuverlässig erfüllt',
+      'Ja – nur Luxusmarken können Qualität haben',
+      'Ja – Qualität wird direkt am Verkaufspreis gemessen',
+      'Nein – Qualität beschreibt ausschließlich die Farbe eines Produkts'
+    ],
+    correct: 0,
+    explanation: 'Auch ein günstiges Alltagsprodukt (z. B. eine 200-ml-Colaflasche) hat Top-Qualität, wenn Füllmenge, Dichtigkeit, Etikett und Geschmack exakt den Anforderungen entsprechen.'
+  },
+  {
+    id: 'qual-e2',
+    topic: 'quality',
+    easy: true,
+    image: './assets/glass-bottles.jpg',
+    scenario: 'Eine undichte Dichtung wird entweder schon am Zeichenbrett bemerkt (1 €), erst in der Fabrik (10 €) oder erst nach Verkauf beim Kunden (1.000 €).',
+    question: 'Welche einfache Grundregel des Qualitätsmanagements steckt hinter dieser „Zehnerregel“?',
+    options: [
+      'Je später ein Fehler entdeckt wird, desto teurer wird er – Fehler von vornherein zu vermeiden lohnt sich enorm',
+      'Man sollte Fehler erst beim Kunden suchen, um Prüfkosten zu sparen',
+      'Ein Fehler kostet in jeder Phase exakt gleich viel',
+      'Jeder Fehler tritt automatisch zehnmal auf'
+    ],
+    correct: 0,
+    explanation: 'Rückrufe, Imageverlust und Reklamationen sind extrem teuer – vorbeugendes Qualitätsmanagement spart am Ende viel Geld.'
+  },
+  {
+    id: 'qual-e3',
+    topic: 'quality',
+    easy: true,
+    image: './assets/glass-bottles.jpg',
+    scenario: 'Stell dir eine „Regelkarte“ an der Cola-Abfüllanlage wie ein kleines Diagramm mit einer oberen und einer unteren Warnlinie vor.',
+    question: 'Wozu schaut der Anlagenführer regelmäßig auf diese Regelkarte?',
+    options: [
+      'Um sofort zu merken, wenn die Maschine aus dem normalen Schwankungsbereich ausbricht und verstellt ist',
+      'Um die Urlaubspläne der Mitarbeiter einzutragen',
+      'Um den Verkaufspreis im Supermarkt festzulegen',
+      'Um die Lieferzeit der LKW zu berechnen'
+    ],
+    correct: 0,
+    explanation: 'Minimales Wackeln ist normal (zufällige Variation). Schießt ein Messpunkt über die Eingriffsgrenze, liegt ein echtes Problem vor (systematische Variation)!'
+  },
+  {
+    id: 'qual-e4',
+    topic: 'quality',
+    easy: true,
+    image: './assets/glass-bottles.jpg',
+    scenario: 'Ein Bogenschütze schießt 10 Pfeile extrem eng zusammen auf einen kleinen Fleck – leider aber weit links neben der Zielscheiben-Mitte.',
+    question: 'Welcher wichtige Qualitäts-Unterschied lässt sich an diesem Bild sofort verstehen?',
+    options: [
+      'Der Prozess ist zwar stabil/gleichmäßig (kleine Streuung), aber nicht prozessfähig, weil er das eigentliche Ziel (Toleranzmitte) verfehlt',
+      'Der Schütze ist perfekt prozessfähig, weil die Pfeile eng zusammenliegen',
+      'Enge Pfeile bedeuten immer hohe Streuung',
+      'Streuung und Zielmitte sind dasselbe'
+    ],
+    correct: 0,
+    explanation: 'Genau das ist der Unterschied zwischen Cp (wie eng liegen die Pfeile?) und Cpk (liegen sie auch wirklich in der Mitte des Ziels?)!'
+  },
+  {
+    id: 'qual-e5',
+    topic: 'quality',
+    easy: true,
+    image: './assets/glass-bottles.jpg',
+    scenario: 'Ein moderner USB-C-Stecker passt egal wie herum man ihn einsteckt, und eine SIM-Karte hat eine abgeschrägte Ecke, damit man sie nicht falsch einsetzen kann.',
+    question: 'Welches japanische Qualitätsprinzip steckt hinter solchen „narrensicheren“ Ideen?',
+    options: [
+      'Poka-Yoke (unbeabsichtigte Fehler technisch unmöglich machen)',
+      'Benchmarking',
+      'Pareto-Analyse',
+      'Six-Sigma-Shift'
+    ],
+    correct: 0,
+    explanation: 'Poka-Yoke verhindert Flüchtigkeitsfehler direkt durch kluge Konstruktion oder Sensoren – besser als hinterher defekte Teile auszusortieren!'
+  },
+  {
+    id: 'qual-e6',
+    topic: 'quality',
+    easy: true,
+    image: './assets/glass-bottles.jpg',
+    scenario: 'In einer Fabrik treten 12 verschiedene kleine Fehlerarten auf – aber 80 % aller Reklamationen kommen von nur zwei davon.',
+    question: 'Welches einfache Diagramm sortiert Fehler nach Häufigkeit, damit man zuerst die größten Brocken anpackt?',
+    options: [
+      'Das Pareto-Diagramm (80/20-Prinzip)',
+      'Das Gantt-Diagramm',
+      'Die Warteschlangenkurve',
+      'Die Lorenz-Kurve'
+    ],
+    correct: 0,
+    explanation: 'Das Pareto-Diagramm zeigt sofort die „wenigen wichtigen“ Ursachen, bei denen eine Verbesserung den größten Effekt bringt.'
+  },
+
+  // --- Kap 7 Einstieg (inv-e1..e6) ---
+  {
+    id: 'inv-e1',
+    topic: 'inventory',
+    easy: true,
+    image: './assets/warehouse-crates.jpg',
+    scenario: 'Lager kosten Miete, binden Geld und brauchen Verwaltung. Trotzdem halten fast alle Unternehmen Lagerbestände.',
+    question: 'Was ist einer der wichtigsten Gründe für ein Lager?',
+    options: [
+      'Als Puffer, damit man Kunden auch bei Nachfragespitzen oder verspäteten Lieferungen sofort bedienen kann',
+      'Nur damit leere Hallen voll aussehen',
+      'Weil gelagerte Ware automatisch immer wertvoller wird',
+      'Um die Durchlaufzeit künstlich zu verlängern'
+    ],
+    correct: 0,
+    explanation: 'Lager erfüllen wichtige Aufgaben wie die Puffer-, Entkopplungs-, Sortiments- und Zeitüberbrückungsfunktion.'
+  },
+  {
+    id: 'inv-e2',
+    topic: 'inventory',
+    easy: true,
+    image: './assets/warehouse-crates.jpg',
+    scenario: 'Du bestellst Kaffeebohnen für dein Café: Bestellst du jede Woche nur 1 Paket, zahlst du ständig Versandgebühren. Bestellst du 500 Pakete auf einmal, ist dein Lager überfüllt und teuer.',
+    question: 'Welches OM-Modell findet genau die goldene Mitte zwischen „zu oft klein bestellen“ und „zu riesig einlagern“?',
+    options: [
+      'Das Bestellmengenmodell (EOQ / Andler-Formel)',
+      'Die lineare Regression',
+      'Die x̄-Regelkarte',
+      'Die Delphi-Methode'
+    ],
+    correct: 0,
+    explanation: 'EOQ wägt fixe Bestellkosten (Versand/Aufwand je Bestellung) gegen Lagerhaltungskosten ab und findet genau das Kostenminimum!'
+  },
+  {
+    id: 'inv-e3',
+    topic: 'inventory',
+    easy: true,
+    image: './assets/warehouse-crates.jpg',
+    scenario: 'Deine Tankanzeige im Auto leuchtet auf, wenn noch Sprit für 80 km im Tank ist – rechtzeitig, damit du noch bequem zur nächsten Tankstelle kommst.',
+    question: 'Welchem Begriff aus dem Bestandsmanagement entspricht genau diese Warnschwelle?',
+    options: [
+      'Dem Bestellpunkt (Meldebestand s)',
+      'Der optimalen Bestellmenge x*',
+      'Der Critical Ratio',
+      'Dem Lagerumschlag'
+    ],
+    correct: 0,
+    explanation: 'Der Bestellpunkt s sagt dir „WANN“ bestellt wird: Sobald der Bestand auf s fällt, löst du eine Bestellung aus, damit die Ware vor dem Leerstand ankommt.'
+  },
+  {
+    id: 'inv-e4',
+    topic: 'inventory',
+    easy: true,
+    image: './assets/warehouse-crates.jpg',
+    scenario: 'Ein Bäcker backt morgens frische Croissants für den Tag. Abends kann er übrig gebliebene Croissants nicht mehr zum vollen Preis verkaufen; sind es zu wenige, gehen Kunden leer aus.',
+    question: 'Welches berühmte OM-Modell beschreibt genau solche „Einmal bestellen vor der Saison/dem Tag“-Entscheidungen?',
+    options: [
+      'Das Newsvendor-Modell (Zeitungsverkäufer-Modell)',
+      'Das M/M/1-Warteschlangenmodell',
+      'Die Theory of Constraints',
+      'Das Holt-Winters-Verfahren'
+    ],
+    correct: 0,
+    explanation: 'Immer wenn man vor einer Periode nur EINMAL bestellt und Reste verfallen oder rabattiert werden (Zeitungen, Croissants, Winterjacken, Saison-Räder), greift der Newsvendor!'
+  },
+  {
+    id: 'inv-e5',
+    topic: 'inventory',
+    easy: true,
+    image: './assets/warehouse-crates.jpg',
+    scenario: 'Im Fahrradwerk kosten Akkupacks ein kleines Vermögen, während Unterlegscheiben nur wenige Cent kosten.',
+    question: 'Wobei hilft die ABC-Analyse einem Einkäufer ganz praktisch?',
+    options: [
+      'Sie trennt die wenigen sehr wertvollen A-Artikel (hoher Wertanteil) von den vielen günstigen C-Artikeln, um gezielt Aufmerksamkeit zu verteilen',
+      'Sie sortiert alle Artikel rein alphabetisch von A bis Z',
+      'Sie misst die Temperatur in der Lagerhalle',
+      'Sie legt die Reihenfolge im LKW fest'
+    ],
+    correct: 0,
+    explanation: 'A-Teile binden oft 70–80 % des Einkaufswerts – hier lohnt sich präzise Steuerung, während man C-Teile einfach und mit günstigem Puffer laufen lässt.'
+  },
+  {
+    id: 'inv-e6',
+    topic: 'inventory',
+    easy: true,
+    image: './assets/warehouse-crates.jpg',
+    scenario: 'Statt zwei getrennte kleine Lager in Münster und Greven zu betreiben, legt MünsterRad den Bestand in ein einziges gemeinsames Lager zusammen.',
+    question: 'Warum braucht man beim gemeinsamen Lager („Risk-Pooling“) insgesamt weniger Sicherheitsbestand?',
+    options: [
+      'Weil sich unerwartet hohe Nachfrage an einem Ort und etwas ruhigere Nachfrage am anderen Ort gegenseitig ausgleichen',
+      'Weil das gemeinsame Lager doppelt so hohe Miete kostet',
+      'Weil Kunden dann weniger Fahrräder kaufen',
+      'Weil man im Zentrallager keine Lieferzeiten mehr hat'
+    ],
+    correct: 0,
+    explanation: 'Risk-Pooling nutzt den Ausgleichseffekt: Schwankungen glätten sich im gemeinsamen Topf, sodass man mit weniger Reserve dieselbe Lieferfähigkeit erreicht!'
+  },
+
+  // --- Kap 8 Einstieg (pps-e1..e6) ---
+  {
+    id: 'pps-e1',
+    topic: 'prodplan',
+    easy: true,
+    image: './assets/blueprint-blocks.jpg',
+    scenario: 'In einer Fahrradfabrik gibt es Kundenwünsche auf der einen Seite und begrenzte Mitarbeiter und Maschinen auf der anderen.',
+    question: 'Was ist die ganz grundlegende Aufgabe der Produktionsplanung und -steuerung (PPS)?',
+    options: [
+      'Die Kundenbedarfe mit den verfügbaren Kapazitäten abzugleichen und realistische Mengen und Termine festzulegen',
+      'Ausschließlich neue Werbeslogans für Fahrräder zu erfinden',
+      'Nur die Kantine im Werk zu organisieren',
+      'Alle Maschinen dauerhaft abzuschalten'
+    ],
+    correct: 0,
+    explanation: 'PPS bringt Marktbedarf und Werkskapazität zusammen – damit die richtigen Produkte wirtschaftlich und termingerecht fertig werden.'
+  },
+  {
+    id: 'pps-e2',
+    topic: 'prodplan',
+    easy: true,
+    image: './assets/blueprint-blocks.jpg',
+    scenario: 'Im „Magischen Viereck“ der PPS stehen sich vier Ziele gegenüber – z. B. hohe Lieferbereitschaft und geringe Lager-Kapitalbindung.',
+    question: 'Warum nennt man es ein „magisches“ Viereck?',
+    options: [
+      'Weil man nicht alle vier Ziele gleichzeitig maximieren kann – verbessert man das eine, leidet oft ein anderes',
+      'Weil die Zahlen darin per Zufall erscheinen',
+      'Weil es nur in der Zauberartikel-Industrie gilt',
+      'Weil genau vier Mitarbeiter im Werk arbeiten'
+    ],
+    correct: 0,
+    explanation: 'Mehr Lager hebt die Lieferbereitschaft, bindet aber Kapital. Maximale Auslastung spart Maschinen, erzeugt aber lange Warte- und Durchlaufzeiten!'
+  },
+  {
+    id: 'pps-e3',
+    topic: 'prodplan',
+    easy: true,
+    image: './assets/blueprint-blocks.jpg',
+    scenario: 'Ein Autobauer plant für das nächste halbe Jahr erst einmal grob in „Autos pro Monat“, statt sofort jede einzelne Sitzfarbe und Felge für jeden Dienstag festzulegen.',
+    question: 'Wie nennt man dieses sinnvolle Zusammenfassen zu groben Produktgruppen?',
+    options: [
+      'Aggregation (Aggregierte Planung)',
+      'Qualitätskontrolle',
+      'Rekursion',
+      'Linearisierung'
+    ],
+    correct: 0,
+    explanation: 'Aggregation reduziert die Komplexität enorm: Erst grob Personal, Lager und Mengen je Monat planen – die feinen Einzelprodukte folgen später im MPS!'
+  },
+  {
+    id: 'pps-e4',
+    topic: 'prodplan',
+    easy: true,
+    image: './assets/blueprint-blocks.jpg',
+    scenario: 'Ein Fahrradhersteller hat im Sommer doppelt so viel Nachfrage wie im Winter. Er hält sein Stammteam das ganze Jahr gleich groß und baut im Winter Fahrräder auf Lager vor.',
+    question: 'Welche Produktionsstrategie verfolgt er damit?',
+    options: [
+      'Kapazitätsfixierung (Level Strategy)',
+      'Bedarfsverfolgung (Chase Strategy)',
+      'Just-in-Time ohne Lager',
+      'Poka-Yoke'
+    ],
+    correct: 0,
+    explanation: 'Level = konstante Kapazität (ruhiges Team, dafür Lagerkosten). Das Gegenteil ist Chase = Personal jeden Monat an den Bedarf anpassen (kaum Lager, hohe Einstell-/Entlassungskosten).'
+  },
+  {
+    id: 'pps-e5',
+    topic: 'prodplan',
+    easy: true,
+    image: './assets/blueprint-blocks.jpg',
+    scenario: 'Aus dem groben Monatsplan „680 Räder im Mai“ wird nun genau aufgeteilt: „478 Lasto und 202 Cargo Pro“.',
+    question: 'Wie heißt dieser Schritt vom groben Gruppenplan zum konkreten Endprodukt-Programm?',
+    options: [
+      'Produktionsprogrammplanung / MPS (Disaggregation)',
+      'ABC/XYZ-Analyse',
+      'Newsvendor-Modell',
+      'FMEA'
+    ],
+    correct: 0,
+    explanation: 'Disaggregation heißt „wieder feiner aufteilen“: Das Master Production Schedule (MPS) legt verbindlich fest, welches Endprodukt wann gebaut wird.'
+  },
+  {
+    id: 'pps-e6',
+    topic: 'prodplan',
+    easy: true,
+    image: './assets/blueprint-blocks.jpg',
+    scenario: 'Das geplante Mai-Programm steht – jetzt schaut die Planerin kurz nach, ob die Schweißanlage diese Menge überhaupt stundenmäßig schafft.',
+    question: 'Wie nennt man diesen Machbarkeits-Check der Hauptressourcen?',
+    options: [
+      'Grobkapazitätsplanung (RCCP)',
+      'Lineare Regression',
+      'Delphi-Methode',
+      'Six Sigma'
+    ],
+    correct: 0,
+    explanation: 'RCCP (Rough-Cut Capacity Planning) ist der Realitäts-Check: Reichen die Hauptkapazitäten nicht, geht eine Rückmeldung zurück ans MPS!'
   }
 ];

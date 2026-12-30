@@ -91,7 +91,7 @@
           <div class="mastery-strip">
             <div class="mastery-copy">
               <div class="mastery-head-row">
-                <p class="mastery-title" id="home-progress-text">0 von 200 Karten sicher</p>
+                <p class="mastery-title" id="home-progress-text">0 von 248 Karten sicher</p>
                 <span id="home-progress-pct" class="mastery-pct-pill">0%</span>
               </div>
               <div class="mastery-track" aria-hidden="true">
@@ -106,6 +106,16 @@
               </svg>
               <span id="home-daily-ring-val" class="ring-val">0/8</span>
             </div>
+          </div>
+
+          <!-- Learning Level Selector: Einstieg / Gemischt / Klausur -->
+          <div class="level-wrap">
+            <div class="level-bar" role="radiogroup" aria-label="Schwierigkeitsstufe wählen">
+              <button class="level-btn active" data-level="easy" type="button" role="radio" aria-checked="true">Einstieg</button>
+              <button class="level-btn" data-level="mixed" type="button" role="radio" aria-checked="false">Gemischt</button>
+              <button class="level-btn" data-level="exam" type="button" role="radio" aria-checked="false">Klausur</button>
+            </div>
+            <p id="level-hint" class="level-hint">Sanfter Start: Verstehen &amp; Alltag ohne schwere Rechnungen</p>
           </div>
 
           <div class="hero-actions">
@@ -142,7 +152,7 @@
       <section class="section-block">
         <div class="section-head">
           <h2 class="section-title">Kurz erklärt</h2>
-          <button id="btn-see-all-videos" class="text-link" type="button">Alle 8 Videos</button>
+          <button id="btn-see-all-videos" class="text-link" type="button">Alle 13 Videos</button>
         </div>
         <button id="home-video-spotlight" class="spotlight-card" type="button">
           <div class="spotlight-thumb">
@@ -177,10 +187,10 @@
           <span class="kicker">Visuell verstehen</span>
           <h1 class="page-title">Erklärvideos</h1>
         </div>
-        <span id="videos-watched-badge" class="pill-counter">0 / 8</span>
+        <span id="videos-watched-badge" class="pill-counter">0 / 13</span>
       </header>
 
-      <p class="section-intro">8 kompakte 50-Sekunden-Animationen mit deutscher Vertonung und Untertiteln zu den wichtigsten OM-Modellen.</p>
+      <p class="section-intro">5 Prinzip-Shorts für die großen Aha-Momente plus 8 Kapitel-Erklärvideos – ideal zum Einsteigen vor dem Rechnen.</p>
 
       <div id="videos-list" class="videos-list"></div>
     </section>
@@ -192,7 +202,7 @@
           <span class="kicker">Vorlesung, Tutorien &amp; Formelsammlung</span>
           <h1 class="page-title">Kapitel</h1>
         </div>
-        <span id="topics-total-badge" class="pill-counter">200 Karten</span>
+        <span id="topics-total-badge" class="pill-counter">248 Karten</span>
       </header>
 
       <div id="topics-catalog" class="catalog-list"></div>
@@ -406,7 +416,7 @@
             <span class="stat-lbl">Sicher gelöst</span>
           </div>
           <div class="stat-item">
-            <span class="stat-num" id="stat-videos">0/8</span>
+            <span class="stat-num" id="stat-videos">0/13</span>
             <span class="stat-lbl">Videos</span>
           </div>
           <div class="stat-item">

@@ -12,6 +12,7 @@
   const COOKIE_KEY = 'om_prog_v1';
   const THEME_KEY = 'om_theme_v1';
   const SOUND_KEY = 'om_sound_v1';
+  const LEVEL_KEY = 'om_level_v1';
   const ROUND_SIZE = 8;
   const BLITZ_SIZE = 10;
   const EXAM_SIZE = 15;
@@ -288,6 +289,17 @@
       if (pool.length === 0) pool = QUESTIONS.slice();
     }
 
+    // Apply learning level filter for normal mix & topic rounds
+    if (mode === 'mix' || mode === 'topic') {
+      if (learningLevel === 'easy') {
+        const easyOnly = pool.filter((q) => q.easy && getFormat(q) !== 'slider' && getFormat(q) !== 'code_fill');
+        if (easyOnly.length >= 4) pool = easyOnly;
+      } else if (learningLevel === 'mixed') {
+        const nonHard = pool.filter((q) => q.easy || (getFormat(q) !== 'slider' && getFormat(q) !== 'code_fill'));
+        if (nonHard.length >= ROUND_SIZE) pool = nonHard;
+      }
+    }
+
     const missedSet = new Set(progress.missed);
     const masteredSet = new Set(progress.mastered);
     const seenSet = new Set(progress.seen);
@@ -315,6 +327,12 @@
     if (mode === 'review') {
       takeFrom(missedPool, target);
       takeFrom(unseenPool, target);
+      takeFrom(masteredPool, target);
+    } else if (learningLevel === 'easy') {
+      // Pure intuitive onboarding: prioritize unseen easy cards, mix in easy match/tf/mc
+      takeFrom(missedPool, Math.min(2, Math.ceil(target / 4)));
+      takeFrom(unseenPool, target);
+      takeFrom(missedPool, target);
       takeFrom(masteredPool, target);
     } else {
       const richFormats = shuffle(['slider', 'match', 'order', 'table_tap', 'matrix_tap', 'code_fill']);
@@ -347,6 +365,13 @@
   // -------------------- State --------------------
 
   let progress = loadProgress();
+  let learningLevel = 'easy';
+  try {
+    const savedLvl = localStorage.getItem(LEVEL_KEY);
+    if (savedLvl === 'easy' || savedLvl === 'mixed' || savedLvl === 'exam') {
+      learningLevel = savedLvl;
+    }
+  } catch (_) {}
   let activeTab = 'home';
   let spickerMode = 'focus';
   let activeVideo = null;
@@ -399,6 +424,8 @@
     btnStartExam: document.getElementById('btn-start-exam'),
     btnStartReview: document.getElementById('btn-start-review'),
     reviewBtnLabel: document.getElementById('review-btn-label'),
+    levelButtons: document.querySelectorAll('.level-btn'),
+    levelHint: document.getElementById('level-hint'),
 
     btnSeeAllVideos: document.getElementById('btn-see-all-videos'),
     btnSeeAllTopics: document.getElementById('btn-see-all-topics'),
@@ -521,7 +548,22 @@
 
   // -------------------- Render: Home --------------------
 
+  function syncLevelUI() {
+    const hints = {
+      easy: 'Sanfter Start: Verstehen & Alltag ohne schwere Rechnungen',
+      mixed: 'Aufbau-Modus: Verständnis, Begriffe, Zuordnungen & Abläufe',
+      exam: 'Klausur-Modus: Alle 248 Karten inkl. Formeln & Rechenaufgaben'
+    };
+    el.levelButtons.forEach((btn) => {
+      const isAct = btn.dataset.level === learningLevel;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-checked', isAct ? 'true' : 'false');
+    });
+    if (el.levelHint) el.levelHint.textContent = hints[learningLevel] || hints.easy;
+  }
+
   function renderHome() {
+    syncLevelUI();
     const hero = HERO_POOL[Math.floor(Math.random() * HERO_POOL.length)];
     el.heroImg.src = hero.img;
     el.heroCaption.textContent = hero.caption;
@@ -611,6 +653,7 @@
         <div class="video-card-media">
           <img src="${vid.poster}" alt="" loading="lazy" />
           <div class="media-scrim"></div>
+          ${vid.badge ? `<span class="short-pill">${vid.badge}</span>` : ''}
           <span class="topic-pill">${topicLabel(vid.topic)}</span>
           ${watched ? '<span class="watched-pill">Gesehen ✓</span>' : ''}
           <div class="play-badge" aria-hidden="true">
@@ -1624,6 +1667,15 @@
 
   el.segSpickerFocus.addEventListener('click', () => { spickerMode = 'focus'; renderSpicker(); });
   el.segSpickerOrder.addEventListener('click', () => { spickerMode = 'order'; renderSpicker(); });
+
+  el.levelButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sfx.tap();
+      learningLevel = btn.dataset.level || 'easy';
+      try { localStorage.setItem(LEVEL_KEY, learningLevel); } catch (_) {}
+      syncLevelUI();
+    });
+  });
 
   el.btnStartMix.addEventListener('click', () => startSession('mix', null));
   el.btnStartBlitz.addEventListener('click', () => startSession('blitz', null));
